@@ -21,8 +21,11 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: THEME_COLOR.light,
     theme_color: THEME_COLOR.light,
     icons: [
-      { src: "/pwa-icon/192", sizes: "192x192", type: "image/png" },
-      { src: "/pwa-icon/512", sizes: "512x512", type: "image/png" },
+      { src: "/pwa-icon/192", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/pwa-icon/512", sizes: "512x512", type: "image/png", purpose: "any" },
+      // The same drawing: it is full-bleed and keeps to the safe circle, so
+      // Android may crop it to its own shape without losing the tent.
+      { src: "/pwa-icon/512", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }

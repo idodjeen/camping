@@ -2,6 +2,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Assistant, Varela_Round } from "next/font/google";
 
+import { startupImages } from "@/lib/pwa-splash";
 import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
 
 import "./globals.css";
@@ -28,7 +29,9 @@ export const metadata: Metadata = {
   // "default" rather than black-translucent: the bar then takes theme-color,
   // which the theme script keeps in step with light and dark. A translucent
   // bar always has white text, unreadable over the light canvas.
-  appleWebApp: { capable: true, title: "מחנאות", statusBarStyle: "default" },
+  // startupImage: the launch screen an installed app shows on iPhone, per
+  // screen size and theme, instead of a blank white screen.
+  appleWebApp: { capable: true, title: "מחנאות", statusBarStyle: "default", startupImage: startupImages },
 };
 
 export const viewport: Viewport = {

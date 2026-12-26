@@ -1,5 +1,8 @@
 import confetti from "canvas-confetti";
 
+/** The tent red, coral, amber, sage and rose of the app, deep enough to show on both canvases. */
+const COLORS = ["#e24b2e", "#ff7b5c", "#f2b541", "#4f7a2b", "#b23a48"];
+
 /**
  * Burst from a specific element rather than the middle of the screen, so the
  * celebration reads as coming from the checkbox you just tapped.
@@ -25,7 +28,7 @@ export function burstFrom(el: Element | null, opts?: { small?: boolean }) {
     scalar: opts?.small ? 0.7 : 0.9,
     ticks: 120,
     disableForReducedMotion: true,
-    colors: ["#a78bfa", "#60a5fa", "#2dd4bf", "#c4b5fd", "#5eead4"],
+    colors: COLORS,
   });
 }
 
@@ -38,7 +41,7 @@ export function celebrate(el: Element | null) {
   if (typeof window === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const colors = ["#a78bfa", "#60a5fa", "#2dd4bf", "#c4b5fd", "#5eead4", "#f0abfc"];
+  const colors = COLORS;
   const rect = el?.getBoundingClientRect();
   const origin = rect
     ? {
