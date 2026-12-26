@@ -53,9 +53,11 @@ self.addEventListener("push", (event) => {
         /* getNotifications unsupported: show it as a fresh one */
       }
 
-      await self.registration.showNotification(data.title || "מחנאות 2026", {
+      await self.registration.showNotification(data.title || "מחנאות", {
         body: data.body || "",
         icon: "/pwa-icon/192",
+        // The one-colour tent Android shows in the status bar.
+        badge: "/pwa-icon/badge",
         tag,
         // renotify without a tag throws, so it is only ever set with one.
         renotify: Boolean(tag) && renotify,
